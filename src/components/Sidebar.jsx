@@ -25,7 +25,7 @@ const menuItems = [
 
 export function Sidebar() {
     return (
-        <aside className="fixed left-0 top-0 hidden h-screen w-64 flex-col border-r border-slate-200 bg-white lg:flex">
+        <aside className="sticky left-0 top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-slate-200 bg-white lg:flex pt-1">
 
             <div className="flex h-20 items-center gap-3 px-6">
                 <div className="rounded-xl bg-indigo-600 p-2.5 text-white">
