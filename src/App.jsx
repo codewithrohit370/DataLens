@@ -10,7 +10,7 @@ function App() {
     <>
       <div className="flex min-h-screen">
         <Sidebar   isSidebarOpen={isSidebarOpen}
-    setIsSidebarOpen={setIsSidebarOpen}  />
+              setIsSidebarOpen={setIsSidebarOpen}  />
 
 
         <div className="flex-1 min-w-0" >
