@@ -23,12 +23,32 @@ const menuItems = [
     { name: "Exports", icon: Download }
 ];
 
-export function Sidebar() {
+export function Sidebar({ isSidebarOpen, setIsSidebarOpen }) {
     return (
-        <aside className="sticky left-0 top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-slate-200 bg-white lg:flex pt-1">
+        <>    
+          {isSidebarOpen && (
+            <div
+                className="fixed inset-0 z-40 bg-black/40 lg:hidden"
+                onClick={() => setIsSidebarOpen(false)}
+            />
+        )}
+
+            <aside
+            className={`
+        fixed left-0 top-0 z-50
+        flex h-dvh w-64 sm:w-40 lg:w-64 shrink-0 flex-col
+        border-r border-slate-200 bg-white pt-3 
+        transition-transform duration-300 ease-in-out
+        overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
+        lg:sticky lg:h-screen lg:translate-x-0
+        ${isSidebarOpen
+                    ? "translate-x-0"
+                    : "-translate-x-full"}
+    `}
+        >
 
             <div className="flex h-20 items-center gap-3 px-6">
-                <div className="rounded-xl bg-indigo-600 p-2.5 text-white">
+                <div className="rounded-xl bg-green-500 p-2.5 text-white">
                     <ChartNoAxesCombined size={25} />
                 </div>
                 <h1 className="text-2xl font-bold text-slate-900">
@@ -36,15 +56,14 @@ export function Sidebar() {
                 </h1>
             </div>
 
-            <nav className="flex-1 space-y-2 px-4 py-4">
+            <nav className="flex-1 space-y-2 px-4 py-7">
                 {menuItems.map((item) => (
                     <button
                         key={item.name}
-                        className={`flex w-full items-center gap-4 rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
-                            item.name === "Dashboard"
-                                ? "bg-indigo-600 text-white"
-                                : "text-slate-700 hover:bg-indigo-50 hover:text-indigo-600"
-                        }`}
+                        className={`flex w-full items-center gap-4 rounded-xl px-4 py-3 text-sm font-medium transition-colors ${item.name === "Dashboard"
+                            ? "bg-green-600 text-white"
+                            : "text-slate-700 hover:bg-green-100 hover:text-green-600"
+                            }`}
                     >
                         <item.icon size={21} />
                         {item.name}
@@ -82,5 +101,8 @@ export function Sidebar() {
             </div>
 
         </aside>
-    );
+    
+    </>
+    )
+
 }
