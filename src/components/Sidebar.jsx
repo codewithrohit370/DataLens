@@ -1,6 +1,5 @@
 
 import {
-    ChartNoAxesCombined,
     House,
     Layers,
     Upload,
@@ -47,11 +46,11 @@ export function Sidebar({ isSidebarOpen, setIsSidebarOpen }) {
     `}
         >
 
-            <div className="flex h-20 items-center gap-3 px-6">
-                <div className="rounded-xl bg-green-500 p-2.5 text-white">
-                    <ChartNoAxesCombined size={25} />
+            <div className="flex h-20 items-center gap-3 px-6 relative">
+                <div className="rounded-xl text-white">
+                    <img src="/public/DataLens D Chart Logo.png" alt="Logo" className="w-24" />
                 </div>
-                <h1 className="text-2xl font-bold text-slate-900">
+                <h1 className="text-2xl font-bold text-slate-900 absolute right-11">
                     DataLens
                 </h1>
             </div>
