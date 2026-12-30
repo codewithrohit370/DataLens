@@ -36,7 +36,7 @@ export function Sidebar({ isSidebarOpen, setIsSidebarOpen }) {
             <aside
             className={`
         fixed left-0 top-0 z-50
-        flex h-dvh w-64 sm:w-40 lg:w-64 shrink-0 flex-col
+        flex h-dvh w-64 sm:w-52  lg:w-64 shrink-0 flex-col
         border-r border-slate-200 bg-white pt-3 
         transition-transform duration-300 ease-in-out
         overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
