@@ -1,6 +1,7 @@
 import { Navbar } from "./components/Navbar"
 import { Sidebar } from "./components/Sidebar"
 import { useState } from "react";
+import { Dashboard } from "./DashBoard";
 
 
 function App() {
@@ -15,7 +16,7 @@ function App() {
 
         <div className="flex-1 min-w-0" >
           <Navbar setIsSidebarOpen={setIsSidebarOpen} />
-          
+          <Dashboard />
         </div>
 
       </div>

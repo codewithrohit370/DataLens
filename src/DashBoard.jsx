@@ -1,0 +1,296 @@
+
+import {
+    Plus,
+    Database,
+    Table2,
+    ChartColumnIncreasing,
+    LayoutDashboard,
+    FileSpreadsheet,
+    Upload,
+    ArrowUpRight,
+    ChevronRight
+} from "lucide-react";
+
+const stats = [
+    {
+        title: "Total Datasets",
+        value: "4",
+        icon: Database,
+        description: "Imported datasets"
+    },
+    {
+        title: "Total Records",
+        value: "2,450",
+        icon: Table2,
+        description: "Across all datasets"
+    },
+    {
+        title: "Visualizations",
+        value: "6",
+        icon: ChartColumnIncreasing,
+        description: "Created charts"
+    },
+    {
+        title: "Saved Dashboards",
+        value: "2",
+        icon: LayoutDashboard,
+        description: "Your dashboards"
+    }
+];
+
+const recentDatasets = [
+    {
+        id: 1,
+        name: "sales.csv",
+        rows: 1200,
+        columns: 8,
+        date: "Jan 01, 2027"
+    },
+    {
+        id: 2,
+        name: "students.csv",
+        rows: 800,
+        columns: 6,
+        date: "Dec 30, 2026"
+    },
+    {
+        id: 3,
+        name: "products.csv",
+        rows: 450,
+        columns: 5,
+        date: "Dec 28, 2026"
+    }
+];
+
+const quickActions = [
+    { title: "Import Dataset", icon: Upload },
+    { title: "Explore Data", icon: Table2 },
+    { title: "Create Chart", icon: ChartColumnIncreasing }
+];
+
+export function Dashboard() {
+    return (
+        <main className="min-w-0 w-full p-4 md:p-6 space-y-6">
+
+            {/* Dashboard Header */}
+
+            <div className="flex flex-wrap justify-between items-center gap-4">
+                <div>
+                    <h3 className="text-3xl md:text-4xl font-bold">
+                        Dashboard
+                    </h3>
+
+                    <p className="text-gray-500 mt-2">
+                        Overview of your data workspace.
+                    </p>
+                </div>
+
+                <button className="flex items-center gap-2 px-5 py-3 bg-green-600 hover:bg-green-700 rounded-3xl text-white font-medium cursor-pointer">
+                    <Plus size={20} />
+                    Import Data
+                </button>
+            </div>
+
+            {/* Statistics Cards */}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+
+                {stats.map((item) => (
+                    <div
+                        key={item.title}
+                        className="bg-white border border-slate-200 rounded-2xl p-5"
+                    >
+                        <div className="flex items-center justify-between gap-2">
+
+                            <p className="text-sm font-medium text-gray-500">
+                                {item.title}
+                            </p>
+
+                            <div className="bg-green-50 text-green-600 p-3 rounded-xl">
+                                <item.icon size={22} />
+                            </div>
+
+                        </div>
+
+                        <h2 className="text-3xl font-bold mt-4 text-slate-900">
+                            {item.value}
+                        </h2>
+
+                        <p className="text-sm text-gray-400 mt-2">
+                            {item.description}
+                        </p>
+                    </div>
+                ))}
+
+            </div>
+
+            {/* Recent Datasets */}
+
+            <section className="bg-white border border-slate-200 rounded-2xl p-5">
+
+                <div className="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 className="text-xl font-semibold">
+                            Recent Datasets
+                        </h2>
+
+                        <p className="text-sm text-gray-500 mt-1">
+                            Your recently imported data files.
+                        </p>
+                    </div>
+
+                    <button className="flex items-center gap-1 text-green-600 text-sm font-medium cursor-pointer">
+                        View All
+                        <ArrowUpRight size={16} />
+                    </button>
+                </div>
+
+                <div className="overflow-x-auto">
+
+                    <table className="w-full text-left whitespace-nowrap">
+
+                        <thead className="bg-slate-50 text-sm text-gray-500">
+                            <tr>
+                                <th className="p-4 font-medium">Dataset Name</th>
+                                <th className="p-4 font-medium">Rows</th>
+                                <th className="p-4 font-medium">Columns</th>
+                                <th className="p-4 font-medium">Imported Date</th>
+                                <th className="p-4 font-medium">Type</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {recentDatasets.map((dataset) => (
+                                <tr
+                                    key={dataset.id}
+                                    className="border-b border-slate-100 hover:bg-slate-50 text-sm"
+                                >
+                                    <td className="p-4">
+                                        <div className="flex items-center gap-3">
+
+                                            <div className="bg-green-50 text-green-600 p-2 rounded-lg">
+                                                <FileSpreadsheet size={20} />
+                                            </div>
+
+                                            <span className="font-medium">
+                                                {dataset.name}
+                                            </span>
+
+                                        </div>
+                                    </td>
+
+                                    <td className="p-4">{dataset.rows}</td>
+
+                                    <td className="p-4">{dataset.columns}</td>
+
+                                    <td className="p-4 text-gray-500">
+                                        {dataset.date}
+                                    </td>
+
+                                    <td className="p-4">
+                                        <span className="bg-green-50 text-green-700 px-3 py-1 rounded-full text-xs">
+                                            CSV
+                                        </span>
+                                    </td>
+                                </tr>
+                            ))}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            {/* Bottom Section */}
+
+            <div className="grid grid-cols-1 xl:grid-cols-3 gap-5">
+
+                {/* Dataset Overview */}
+
+                <section className="xl:col-span-2 bg-white border border-slate-200 rounded-2xl p-5">
+
+                    <h2 className="text-xl font-semibold">
+                        Dataset Overview
+                    </h2>
+
+                    <p className="text-sm text-gray-500 mt-1">
+                        Number of records in each dataset.
+                    </p>
+
+                    <div className="flex items-end justify-around h-64 mt-6 border-b border-slate-200 gap-4">
+
+                        {recentDatasets.map((dataset) => (
+                            <div
+                                key={dataset.id}
+                                className="flex flex-col items-center justify-end h-full flex-1"
+                            >
+                                <span className="text-sm font-medium mb-2">
+                                    {dataset.rows}
+                                </span>
+
+                                <div
+                                    className="w-full max-w-16 bg-green-500 hover:bg-green-600 rounded-t-lg transition-colors"
+                                    style={{
+                                        height: `${dataset.rows / 1200 * 80}%`
+                                    }}
+                                ></div>
+
+                                <p className="text-xs text-gray-500 py-3">
+                                    {dataset.name}
+                                </p>
+                            </div>
+                        ))}
+
+                    </div>
+
+                </section>
+
+                {/* Quick Actions */}
+
+                <section className="bg-white border border-slate-200 rounded-2xl p-5">
+
+                    <h2 className="text-xl font-semibold">
+                        Quick Actions
+                    </h2>
+
+                    <p className="text-sm text-gray-500 mt-1">
+                        Get started with your data.
+                    </p>
+
+                    <div className="space-y-3 mt-6">
+
+                        {quickActions.map((action) => (
+                            <button
+                                key={action.title}
+                                className="flex items-center justify-between w-full border border-slate-200 rounded-xl p-4 hover:bg-green-50 hover:border-green-200 cursor-pointer transition-colors"
+                            >
+                                <div className="flex items-center gap-3">
+                                    <action.icon
+                                        size={20}
+                                        className="text-green-600"
+                                    />
+
+                                    <span className="text-sm font-medium">
+                                        {action.title}
+                                    </span>
+                                </div>
+
+                                <ChevronRight
+                                    size={18}
+                                    className="text-gray-400"
+                                />
+                            </button>
+                        ))}
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+    );
+}
