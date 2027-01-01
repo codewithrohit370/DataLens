@@ -6,6 +6,7 @@ import { Dashboard } from "./DashBoard";
 
 function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [datasets, setDatasets] = useState([]);
 
   return (
     <>
@@ -16,7 +17,7 @@ function App() {
 
         <div className="flex-1 min-w-0" >
           <Navbar setIsSidebarOpen={setIsSidebarOpen} />
-          <Dashboard />
+          <Dashboard datasets={datasets} setDatasets={setDatasets}/>
         </div>
 
       </div>

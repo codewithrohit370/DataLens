@@ -11,56 +11,12 @@ import {
     ChevronRight
 } from "lucide-react";
 
-const stats = [
-    {
-        title: "Total Datasets",
-        value: "4",
-        icon: Database,
-        description: "Imported datasets"
-    },
-    {
-        title: "Total Records",
-        value: "2,450",
-        icon: Table2,
-        description: "Across all datasets"
-    },
-    {
-        title: "Visualizations",
-        value: "6",
-        icon: ChartColumnIncreasing,
-        description: "Created charts"
-    },
-    {
-        title: "Saved Dashboards",
-        value: "2",
-        icon: LayoutDashboard,
-        description: "Your dashboards"
-    }
-];
+import Papa from 'papaparse';
+import { useRef } from "react";
 
-const recentDatasets = [
-    {
-        id: 1,
-        name: "sales.csv",
-        rows: 1200,
-        columns: 8,
-        date: "Jan 01, 2027"
-    },
-    {
-        id: 2,
-        name: "students.csv",
-        rows: 800,
-        columns: 6,
-        date: "Dec 30, 2026"
-    },
-    {
-        id: 3,
-        name: "products.csv",
-        rows: 450,
-        columns: 5,
-        date: "Dec 28, 2026"
-    }
-];
+
+
+
 
 const quickActions = [
     { title: "Import Dataset", icon: Upload },
@@ -68,7 +24,83 @@ const quickActions = [
     { title: "Create Chart", icon: ChartColumnIncreasing }
 ];
 
-export function Dashboard() {
+export function Dashboard({ datasets, setDatasets }) {
+    const recentDatasets = [...datasets].reverse().slice(0, 5);
+    const maxRows = Math.max(1, ...recentDatasets.map(item => item.rows));
+
+    const stats = [
+        {
+            title: "Total Datasets",
+            value: datasets.length,
+            icon: Database,
+            description: "Imported datasets"
+        },
+        {
+            title: "Total Records",
+            value: datasets.reduce((total,item) =>{
+                return total+ item.rows;
+            },0),
+            icon: Table2,
+            description: "Across all datasets"
+        },
+        {
+            title: "Visualizations",
+            value: 0,
+            icon: ChartColumnIncreasing,
+            description: "Created charts"
+        },
+        {
+            title: "Saved Dashboards",
+            value: 0,
+            icon: LayoutDashboard,
+            description: "Your dashboards"
+        }
+    ];
+
+    const fileInputRef = useRef(null);
+
+    function importCSV(event) {
+
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        Papa.parse(file, {
+            header: true,
+            skipEmptyLines: "greedy",
+            dynamicTyping: true,
+
+            complete: (result) => {
+
+                if (result.errors.length || !result.data.length) {
+                    alert("Invalid or empty CSV file");
+                    return;
+                }
+
+                const newDataset = {
+                    id: crypto.randomUUID(),
+                    name: file.name,
+                    rows: result.data.length,
+                    columns: result.meta.fields.length,
+                    date: new Date().toLocaleDateString(),
+                    type: "CSV",
+                    headers: result.meta.fields,
+                    data: result.data
+                };
+
+                setDatasets(prev => [...prev, newDataset]);
+            },
+
+            error: () => {
+                alert("Unable to read CSV file");
+            }
+        });
+
+        event.target.value = "";
+    }
+
+
+
     return (
         <main className="min-w-0 w-full p-4 md:p-6 space-y-6">
 
@@ -85,7 +117,18 @@ export function Dashboard() {
                     </p>
                 </div>
 
-                <button className="flex items-center gap-2 px-5 py-3 bg-green-600 hover:bg-green-700 rounded-3xl text-white font-medium cursor-pointer">
+                <input
+                    type="file"
+                    accept=".csv"
+                    ref={fileInputRef}
+                    onChange={importCSV}
+                    className="hidden"
+                />
+
+                <button
+                    onClick={() => fileInputRef.current.click()}
+                    className="flex items-center gap-2 px-5 py-3 bg-green-600 rounded-3xl text-white font-medium cursor-pointer"
+                >
                     <Plus size={20} />
                     Import Data
                 </button>
@@ -234,7 +277,7 @@ export function Dashboard() {
                                 <div
                                     className="w-full max-w-16 bg-green-500 hover:bg-green-600 rounded-t-lg transition-colors"
                                     style={{
-                                        height: `${dataset.rows / 1200 * 80}%`
+                                        height: `${dataset.rows / maxRows * 80}%`
                                     }}
                                 ></div>
 
