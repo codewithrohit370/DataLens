@@ -1,12 +1,21 @@
 import { Navbar } from "./components/Navbar"
 import { Sidebar } from "./components/Sidebar"
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Dashboard } from "./DashBoard";
 
 
 function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [datasets, setDatasets] = useState([]);
+  const [datasets, setDatasets] = useState(()=>{
+    const savedDataset = localStorage.getItem('datasets')
+
+    return savedDataset ? JSON.parse(savedDataset) : [];
+  });
+
+
+  useEffect(()=>{
+    localStorage.setItem('datasets', JSON.stringify(datasets));
+  },[datasets])
 
   return (
     <>
