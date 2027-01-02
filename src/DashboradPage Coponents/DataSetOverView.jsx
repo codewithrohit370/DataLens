@@ -1,4 +1,4 @@
-export function DataSetOverview({recentDatasets , maxRows}) {
+export function DataSetOverview({ recentDatasets, maxRows }) {
     return (
         <section className="xl:col-span-2 bg-white border border-slate-200 rounded-2xl p-5">
 
